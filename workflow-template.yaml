@@ -1,0 +1,27 @@
+workflow_id: example_workflow
+version: 1.0.0
+name: Example Workflow
+status: draft
+trigger:
+  type: human_request
+input_schema: {}
+steps:
+  - id: validate_input
+    type: validation
+  - id: perform_task
+    type: agent
+    agent: example_agent
+    depends_on:
+      - validate_input
+  - id: review_output
+    type: human_approval
+    depends_on:
+      - perform_task
+error_policy:
+  retries: 1
+  timeout_seconds: 120
+  on_failure: escalate
+rollback:
+  required: false
+audit:
+  enabled: true

@@ -1,0 +1,21 @@
+version: 1.0.0
+models:
+  - profile_id: default_reasoning
+    provider: provider_name
+    model: model_identifier
+    endpoint_reference: secret_or_config_reference
+    capabilities:
+      - reasoning
+      - structured_output
+      - tool_calling
+    allowed_tasks:
+      - planning
+      - review
+    prohibited_data_classes: []
+    context_limit: unknown
+    latency_class: standard
+    cost_class: standard
+    fallback_profiles: []
+    retry_policy:
+      max_attempts: 2
+    status: draft

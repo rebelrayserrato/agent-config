@@ -1,0 +1,19 @@
+version: 1.0.0
+company_id: example_company
+agents:
+  - agent_id: example_agent
+    name: Example Agent
+    department: operations
+    purpose: Replace with one accountable purpose
+    reports_to: human_owner
+    model_profile: default_reasoning
+    skills: []
+    allowed_tools: []
+    denied_tools: []
+    data_scopes: []
+    memory_scope: session
+    approval_required_for: []
+    escalation_to:
+      - human_owner
+    risk_level: medium
+    status: draft
